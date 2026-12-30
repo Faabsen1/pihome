@@ -1,12 +1,13 @@
 # BO1 Zombies auf dem Raspberry Pi 5
 
 Stand: 30.12.2026. Geprüft: https://github.com/MisaDev4/bo1-zombies-decompiled, Commit `102f699`.
-Es wurde bisher nichts gebaut, installiert oder gestartet. Grundlage sind der Quellcode und Abfragen auf dem Pi.
+Grundlage sind der Quellcode, Abfragen auf dem Pi und ein Bau der Browser-Version auf dem Pi.
 
 ## Ergebnis
 
 - **Vielversprechendster Weg: eine Portierung aus der Community, die im Browser läuft**, mit eigenen Spieldateien und
-  ohne Internet. Siehe nächster Abschnitt. Noch nicht getestet, das Tempo auf dem Pi ist offen.
+  ohne Internet. Siehe nächster Abschnitt. Gebaut, die Startseite läuft. Das Spiel selbst ist noch
+  nicht getestet, weil die Spieldateien fehlen. Das Tempo ist offen.
 - **Das ursprüngliche Projekt selbst läuft nicht auf dem Pi:** Es baut nur für Windows.
 - **Windows-Version über Wine und Box64:** Start ungewiss, flüssiges Spielen unwahrscheinlich. Nicht getestet.
 - **Rückfallweg:** auf dem Windows-PC spielen und das Bild auf den Pi streamen (Moonlight).
@@ -22,6 +23,20 @@ Eine frühere Fassung dieser Notiz nannte eine ARM-Version unrealistisch. Das wa
   Ein kleiner Server auf dem Pi liefert Seite und eigene Spieldateien an `localhost`, Internet ist zum Spielen nicht nötig.
 - Offen: Bildrate, und ob 4 GB RAM reichen. Laut README startet das Spiel mit 512 MB und wächst auf bis zu 4 GB.
 - Nötig: eine eigene PC-Installation von Black Ops 1 (rund 11 GB) und ein Browser auf dem Pi.
+
+### Stand auf dem Pi (30.12.2026)
+
+- Der Bau mit Emscripten 3.1.57 lief ohne Änderungen am Code durch, in knapp 11 Minuten.
+- Test in Chromium 156 ohne Bildschirm (headless): Startseite meldet "Ready", WebGL 2 läuft auf der Pi-Grafik (V3D 7.1),
+  Threads sind verfügbar, der Spielcode startet und meldet wie erwartet, dass die Spieldateien fehlen.
+- Noch offen: Laden einer Karte, Bildrate, RAM-Bedarf, Ton, Steuerung.
+
+### Bauen und starten
+
+1. [skripte/bauen.sh](skripte/bauen.sh) baut die Browser-Version nach `~/bo1`.
+2. Aus der eigenen PC-Installation die Ordner `zone` und `main` sowie `localization.txt` nach
+   `~/.local/share/BO1Zombies` auf dem Pi kopieren.
+3. [skripte/start.sh](skripte/start.sh) auf dem Desktop des Pi starten. Der Server ist nur auf dem Pi selbst erreichbar.
 
 ## Was das Projekt braucht
 
