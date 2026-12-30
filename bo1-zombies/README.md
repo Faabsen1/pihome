@@ -5,9 +5,23 @@ Es wurde bisher nichts gebaut, installiert oder gestartet. Grundlage sind der Qu
 
 ## Ergebnis
 
-- **Nativ auf dem Pi: nein.** Das wäre eine Portierung der ganzen Engine, kein Kompilieren.
-- **Über Emulation (Wine und Box64): Start ungewiss, flüssiges Spielen unwahrscheinlich.** Nicht getestet.
-- **Empfehlung: auf dem Windows-PC spielen und das Bild auf den Pi streamen** (Moonlight). Auch nicht getestet.
+- **Vielversprechendster Weg: eine Portierung aus der Community, die im Browser läuft**, mit eigenen Spieldateien und
+  ohne Internet. Siehe nächster Abschnitt. Noch nicht getestet, das Tempo auf dem Pi ist offen.
+- **Das ursprüngliche Projekt selbst läuft nicht auf dem Pi:** Es baut nur für Windows.
+- **Windows-Version über Wine und Box64:** Start ungewiss, flüssiges Spielen unwahrscheinlich. Nicht getestet.
+- **Rückfallweg:** auf dem Windows-PC spielen und das Bild auf den Pi streamen (Moonlight).
+
+## Portierung für Linux, ARM und Browser
+
+https://github.com/Kurtjwest/bo1-zombies-multiplatform (Commit `9e7098f`), eine Abspaltung des geprüften Projekts.
+Eine frühere Fassung dieser Notiz nannte eine ARM-Version unrealistisch. Das war falsch, es gibt sie bereits.
+
+- **Natives Programm für ARM-Linux:** lässt sich auf dem Pi bauen, braucht aber OpenGL 4.5. Der Pi 5 meldet
+  OpenGL 3.1. Laut README bleibt dann nur die langsame Software-Grafik.
+- **Browser-Version:** braucht WebGL 2. Der Pi 5 meldet OpenGL ES 3.1 und die nötige DXT-Texturkompression.
+  Ein kleiner Server auf dem Pi liefert Seite und eigene Spieldateien an `localhost`, Internet ist zum Spielen nicht nötig.
+- Offen: Bildrate, und ob 4 GB RAM reichen. Laut README startet das Spiel mit 512 MB und wächst auf bis zu 4 GB.
+- Nötig: eine eigene PC-Installation von Black Ops 1 (rund 11 GB) und ein Browser auf dem Pi.
 
 ## Was das Projekt braucht
 
