@@ -1,0 +1,8 @@
+# Spieldateien und gebaute Programme
+*.ff
+*.iwd
+*.bik
+*.exe
+*.dll
+*.pdb
+build/
