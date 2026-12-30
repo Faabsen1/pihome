@@ -32,6 +32,17 @@ angepasste DXVK-Versionen oder der langsamere Weg über OpenGL (WineD3D).
 Zum Vergleich: In einem [Beitrag auf der Wine-Liste](https://list.winehq.org/mailman3/hyperkitty/list/wine-gitlab@winehq.org/message/X4XPOP5MNWFLO6ZHE2NZS5B6TR3VMR36)
 lief das ältere Call of Duty 2 auf einem Pi 5 über WOW64 und OpenGL mit etwa 1 fps, mit 32-Bit-Wine mit 20 bis 30 fps.
 
+## Browser-Version (vel.gg)
+
+Es gibt eine inoffizielle Browser-Version. Geprüft wurden nur ihre Startskripte, das Spiel wurde nicht geladen.
+
+- Sie läuft mit WebAssembly und nutzt WebGPU, sonst WebGL2.
+- Der Grafiktreiber des Pi erfüllt laut Abfrage alle WebGL2-Anforderungen des Startskripts. Ein Start ist also denkbar.
+- Knapp wird der Speicher: Das Spiel reserviert bis zu 1,5 GB, dazu kommen Browser und Grafik, bei 4 GB RAM insgesamt.
+- Die Karte "Five" lädt rund 1,1 GB. Wie flüssig es läuft, ist offen. Auf dem Pi ist noch kein Browser installiert.
+- Rechtlich: Die Seite liefert die Spieldaten selbst aus. Die frühere Adresse antwortet mit HTTP 451
+  (aus rechtlichen Gründen gesperrt). Deshalb wird sie hier nicht eingerichtet.
+
 ## Falls der Emulationsweg doch versucht wird
 
 1. Das Spiel unter Windows bauen (braucht CMake und das DirectX SDK vom Juni 2010) und dort zuerst testen.
